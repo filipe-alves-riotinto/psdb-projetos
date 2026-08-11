@@ -15,7 +15,7 @@ data = datetime.today().strftime('%d/%m/%Y')
 
 #psdb = 45
 #podemos = 20
-partido = 20
+partido = 45
 
 def carregarBrasil():
     lista_dados = []

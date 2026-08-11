@@ -6,8 +6,8 @@ from colorama import Fore
 
 
 # Caminho da pasta contendo os arquivos JSON
-pasta = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2022/candidatosFicha/"
-salvarArquivo = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2022/"
+pasta = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2026/candidatosFicha/"
+salvarArquivo = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2026/"
 
 # Lista para armazenar os dados JSON
 candidatos_dados = []
@@ -34,7 +34,7 @@ for arquivo in tqdm(os.listdir(pasta), desc = Fore.BLUE + "Processando fichas"):
             localCandidatura = dados['localCandidatura']
             codMunicipioCandidatura = dados['ufCandidatura']
             ufSuperiorCandidatura = dados['ufSuperiorCandidatura']
-            fotoUrl = dados['fotoUrl']
+            #fotoUrl = dados['fotoUrl']
             descricaoTotalizacao = dados['descricaoTotalizacao']
             cargo = dados['cargo']['nome']
             codCargo = dados['cargo']['codigo']
@@ -42,24 +42,23 @@ for arquivo in tqdm(os.listdir(pasta), desc = Fore.BLUE + "Processando fichas"):
             cnpjcampanha = dados['cnpjcampanha']
 
             candidatos_dados.append({
-                'IdCandidato' : id,
-                'UF': ufSuperiorCandidatura,
-                'Municipio' : localCandidatura,
-                'CodigoMunicipio' : codMunicipioCandidatura,
-                'NomeUrna' : nomeUrna,
-                'NomeCompleto' : nomeCompleto,
-                'Cargo' : cargo,
-                'CodigoCargo' : codCargo,
-                'Resultado' : descricaoTotalizacao,
-                'Partido' : partido,
-                'Genero': descricaoSexo,
-                'DataNascimento' : dataDeNascimento,
-                'TituloEleitor': tituloEleitor,
-                'Raca' : descricaoCorRaca,
-                'Situacao' : descricaoSituacao,
-                'Urna' : descricaoSituacaoCandidato,
-                'CNPJ' : cnpjcampanha,
-                'FotoUrl' :  fotoUrl,
+                'id_cand' : id,
+                #'uf_cand': ufSuperiorCandidatura,
+                'uf_cand' : codMunicipioCandidatura,
+                'nm_municipio' : localCandidatura,                
+                'nm_urna' : nomeUrna,
+                'nm_cand' : nomeCompleto,
+                'nm_cargo' : cargo,
+                #'Resultado' : descricaoTotalizacao,
+                'sg_partido' : partido,
+                'ds_genero': descricaoSexo,
+                'ds_raca' : descricaoCorRaca,
+                'dt_nascimento' : dataDeNascimento,
+                'nu_titulo_eleitor': tituloEleitor,
+                'sit_cand' : descricaoSituacao,
+                'ds_sit_urna' : descricaoSituacaoCandidato,
+                'nu_cnpj' : cnpjcampanha,
+                #'FotoUrl' :  fotoUrl,
             })
 
         except Exception as e:
@@ -68,4 +67,4 @@ for arquivo in tqdm(os.listdir(pasta), desc = Fore.BLUE + "Processando fichas"):
 
 ##Salvar em Parquet
 df_candidatos = pd.DataFrame(candidatos_dados)
-df_candidatos.to_parquet(f'{salvarArquivo}/ficha_2022.parquet', index=False, compression='gzip')
+df_candidatos.to_parquet(f'{salvarArquivo}/ficha_2026.parquet', index=False, compression='gzip')

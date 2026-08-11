@@ -31,7 +31,7 @@ for uf in ufs:
             with open(salvar_json, 'w', encoding='utf-8') as file:
                 file.write(response.text)
             print(f'========================')
-            time.sleep(10)
+            time.sleep(3)
 
     except Exception as e:
         print(f"Erro ao extrair dados da UF {uf}: {e}")

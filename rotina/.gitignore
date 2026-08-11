@@ -1,0 +1,14 @@
+# Ambiente virtual Python
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Bases/arquivos grandes
+rotina/historicoCandidatos/arquivos/*.csv
+rotina/votacao_candidato_munzona_1994_BRASIL.csv
+
+# Arquivos de ambiente/secrets
+.env

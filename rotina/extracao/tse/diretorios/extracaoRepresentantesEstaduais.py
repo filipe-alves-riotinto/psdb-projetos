@@ -6,10 +6,10 @@ import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from tqdm import tqdm
 
-diretorio = "/home/filipe/baseGeradas/psdb/documentos/base/diretorios/estaduais/orgaoEstadual/podemos/"
+diretorio = "/home/filipe/baseGeradas/psdb/documentos/base/diretorios/estaduais/orgaoEstadual/"
 
 def salvar(resposta, uf, sq_orgao_partidario):
-    with open(f"/home/filipe/baseGeradas/psdb/documentos/base/diretorios/estaduais/representantesEstaduais/podemos/{uf} - {sq_orgao_partidario}.json", 'w') as file:
+    with open(f"/home/filipe/baseGeradas/psdb/documentos/base/diretorios/estaduais/representantesEstaduais/{uf} - {sq_orgao_partidario}.json", 'w') as file:
         file.write(resposta)
     time.sleep(random.uniform(2, 10))
 

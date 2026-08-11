@@ -18,8 +18,8 @@ eleicao = os.getenv('ELEICAO')
 headerdefault = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
 }
-pasta_resumo = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2022/candidatos"
-pasta_ficha = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2022/candidatosFicha"
+pasta_resumo = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2026/candidatos"
+pasta_ficha = "/home/filipe/baseGeradas/psdb/documentos/base/eleicao2026/candidatosFicha"
 lista_dados = []
 
 # Lista os arquivos já existentes na pasta de fichas
@@ -66,7 +66,7 @@ def processar_candidato(base):
     uf = base['UF']
     idCandidato = base['idCandidato']
 #https://divulgacandcontas.tse.jus.br/divulga/rest/v1/candidatura/buscar/2022/AC/2040602022/candidato/10001606307
-    url = f'{api_tse}/divulga/rest/v1/candidatura/buscar/2022/{uf}/2040602022/candidato/{idCandidato}'
+    url = f'{api_tse}/divulga/rest/v1/candidatura/buscar/2026/{uf}/{eleicao}/candidato/{idCandidato}'
     
     while True:
         try:
@@ -97,7 +97,7 @@ with ThreadPoolExecutor(max_threads) as executor:
         for futuro in as_completed(futuros):
             try:
                 futuro.result()
-                pbar.update(1)  # Atualiza a barra de progresso
+                pbar.update(1)  # Atualiza a barra de progressos
             except Exception as e:
                 print(f"Erro em uma das threads: {e}")
 

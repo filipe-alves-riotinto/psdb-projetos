@@ -23,17 +23,19 @@ def aguardar(tentativa):
 # Função para processar cada item da lista
 def processar_candidato():
     ufs = ["AL", "AC", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PI", "PE", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"]
+    #ufs = ["CE"]
 
     for cargo in range(3, 11):
 
         for uf in tqdm((ufs), desc=Fore.BLUE + "Processando candidatos"):
-            url = (f'{api_tse}/divulga/rest/v1/candidatura/listar/2022/{uf}/{eleicao}/{cargo}/candidatos')
+            url = (f'{api_tse}/divulga/rest/v1/candidatura/listar/2026/{uf}/{eleicao}/{cargo}/candidatos')
+            #print(url)
             loop = True
             while loop:
                 try:
                     response = requests.get(url, headers=headerdefault)
                     if response.status_code == 200:
-                        caminho_saida = f"/home/filipe/baseGeradas/psdb/documentos/base/eleicao2022/candidatos/{uf} - {cargo}.json"
+                        caminho_saida = f"/home/filipe/baseGeradas/psdb/documentos/base/eleicao2026/candidatos/{uf} - {cargo}.json"
                         with open(caminho_saida, 'w', encoding='utf-8') as file:
                             file.write(response.text)
 
